@@ -248,17 +248,17 @@ function initMixer() {
                 </div>
             </div>
             <div class="volume-control">
-                <input 
-                    type="range" 
-                    class="volume-slider" 
-                    id="volume-slider-${i}" 
-                    min="0" 
-                    max="100" 
-                    value="100" 
-                    orient="vertical"
-                    disabled
-                >
-                <label for="volume-slider-${i}" class="volume-label">100%</label>
+                    <input 
+                        type="range" 
+                        class="volume-slider" 
+                        id="volume-slider-${i}" 
+                        min="0" 
+                        max="100" 
+                        value="0" 
+                        orient="vertical"
+                        disabled
+                    >
+                    <label for="volume-slider-${i}" class="volume-label">0%</label>
             </div>
         `;
         mixerPlayers.appendChild(playerContainer);
@@ -318,7 +318,7 @@ function addVideoToMixer(videoId) {
         videoId: video.id,
         youtubeId: video.videoId,
         name: video.name,
-        volume: 100
+        volume: 0
     };
     
     mixerVideos.push(newMixerVideo);
@@ -375,8 +375,8 @@ function removeVideoFromMixer(slotIndex) {
             const volumeLabel = volumeSlider?.nextElementSibling;
             if (volumeSlider) {
                 volumeSlider.disabled = true;
-                volumeSlider.value = 100;
-                if (volumeLabel) volumeLabel.textContent = '100%';
+                volumeSlider.value = 0;
+                if (volumeLabel) volumeLabel.textContent = '0%';
             }
         }
     }
@@ -405,17 +405,17 @@ function loadMixerVideos() {
                         </div>
                     </div>
                     <div class="volume-control">
-                        <input 
-                            type="range" 
-                            class="volume-slider" 
-                            id="volume-slider-${i}" 
-                            min="0" 
-                            max="100" 
-                            value="100" 
-                            orient="vertical"
-                            disabled
-                        >
-                        <label for="volume-slider-${i}" class="volume-label">100%</label>
+                    <input 
+                        type="range" 
+                        class="volume-slider" 
+                        id="volume-slider-${i}" 
+                        min="0" 
+                        max="100" 
+                        value="0" 
+                        orient="vertical"
+                        disabled
+                    >
+                    <label for="volume-slider-${i}" class="volume-label">0%</label>
                     </div>
                 `;
             }
@@ -530,7 +530,7 @@ function createPlayerInSlot(slotIndex, mixerVideo) {
                     onReady: (event) => {
                         console.log('Player pronto no slot', slotIndex);
                         try {
-                            const volume = mixerVideo.volume || 100;
+                            const volume = mixerVideo.volume || 0;
                             event.target.setVolume(volume);
                             
                             // Tenta forçar qualidade menor para economizar internet
